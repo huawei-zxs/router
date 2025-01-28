@@ -35,8 +35,8 @@ export type ResolveParams<
   TFrom,
   TStrict extends boolean,
 > = TStrict extends false
-  ? AllParams<TRouter['routeTree']>
-  : Expand<RouteById<TRouter['routeTree'], TFrom>['types']['allParams']>
+  ? Expand<RouteById<TRouter['routeTree'], TFrom>['types']['allParams']>
+  : AllParams<TRouter['routeTree']>
 
 export type UseParamsResult<
   TRouter extends AnyRouter,
