@@ -416,7 +416,7 @@ export function matchByPath(
 
       if (!isLastBaseSegment && isLastRouteSegment) {
         params['**'] = joinPaths(baseSegments.slice(i + 1).map((d) => d.value))
-        return !!matchLocation.fuzzy && routeSegment?.value !== '/'
+        return !!matchLocation.caseSensitive && routeSegment?.value !== '/'
       }
     }
 
