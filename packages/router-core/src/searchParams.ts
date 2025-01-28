@@ -47,7 +47,7 @@ export function stringifySearchWith(
         // Check if it's a valid parseable string.
         // If it is, then stringify it again.
         parser(val)
-        return stringify(val)
+        return val
       } catch (err) {
         // silent
       }
