@@ -288,6 +288,22 @@ describe('replaceEqualDeep', () => {
 
     expect(next).toBe(current)
   })
+
+  it('should not convert null values to undefined when merging objects', () => {
+    const prev = { a: null }
+    const next = { a: null, b: 1 }
+    const result = replaceEqualDeep(prev, next)
+
+    expect(result).toStrictEqual({ a: null, b: 1 })
+  })
+
+  it('should preserve null values in arrays', () => {
+    const prev = [null]
+    const next = [null, 1]
+    const result = replaceEqualDeep(prev, next)
+
+    expect(result).toStrictEqual([null, 1])
+  })
 })
 
 describe('isPlainArray', () => {

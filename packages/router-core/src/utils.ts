@@ -221,8 +221,8 @@ export function replaceEqualDeep<T>(prev: any, _next: T): T {
       const key = array ? i : (nextItems[i] as any)
       if (
         ((!array && prevItems.includes(key)) || array) &&
-        prev[key] === undefined &&
-        next[key] === undefined
+        prev[key] == null &&
+        next[key] == null
       ) {
         copy[key] = undefined
         equalItems++
