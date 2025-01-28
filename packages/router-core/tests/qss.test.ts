@@ -38,6 +38,18 @@ describe('encode function', () => {
     const queryString = encode(obj)
     expect(queryString).toEqual('foo%3Dbar=1')
   })
+
+  it('should handle encoding an object with array values containing special characters', () => {
+    const obj = { token: ['a&b', 'c=d'], key: 'value' }
+    const queryString = encode(obj)
+    expect(queryString).toEqual('token=a%26b&token=c%3Dd&key=value')
+  })
+
+  it('should round-trip array values containing reserved characters', () => {
+    const obj = { token: ['a&b', 'c=d', 'x?y#z'], key: 'value' }
+    const decodedObj = decode(encode(obj))
+    expect(decodedObj).toEqual(obj)
+  })
 })
 
 describe('decode function', () => {

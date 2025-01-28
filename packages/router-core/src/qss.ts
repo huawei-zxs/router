@@ -26,7 +26,7 @@ export function encode(obj: any, pfx?: string) {
       if (Array.isArray(tmp)) {
         for (i = 0; i < tmp.length; i++) {
           str && (str += '&')
-          str += encodeURIComponent(k) + '=' + encodeURIComponent(tmp[i])
+          str += encodeURIComponent(k) + '=' + encodeURI(tmp[i])
         }
       } else {
         str && (str += '&')
