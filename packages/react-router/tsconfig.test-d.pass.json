@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.test-d.json",
+  "exclude": ["tests/useLoaderData.test-d.tsx"]
+}

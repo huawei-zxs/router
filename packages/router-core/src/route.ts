@@ -222,7 +222,7 @@ export type LooseReturnType<T> = T extends (
 export type LooseAsyncReturnType<T> = T extends (
   ...args: Array<any>
 ) => infer TReturn
-  ? TReturn extends Promise<infer TReturn>
+  ? TReturn extends Promise<infer TUnwrapped>
     ? TReturn
     : TReturn
   : never
