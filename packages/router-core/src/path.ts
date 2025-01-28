@@ -371,7 +371,7 @@ export function matchByPath(
       if (routeSegment) {
         if (routeSegment.type === 'wildcard') {
           const _splat = decodeURI(
-            joinPaths(baseSegments.slice(i).map((d) => d.value)),
+            joinPaths(baseSegments.slice(i + 1).map((d) => d.value)),
           )
           // TODO: Deprecate *
           params['*'] = _splat
