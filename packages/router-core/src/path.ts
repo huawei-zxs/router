@@ -256,7 +256,7 @@ function encodePathParam(value: string, decodeCharMap?: Map<string, string>) {
   let encoded = encodeURIComponent(value)
   if (decodeCharMap) {
     for (const [encodedChar, char] of decodeCharMap) {
-      encoded = encoded.replaceAll(encodedChar, char)
+      encoded = encoded.replaceAll(char, encodedChar)
     }
   }
   return encoded

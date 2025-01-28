@@ -334,6 +334,18 @@ describe('interpolatePath', () => {
       expect(result).toBe(exp.result)
     })
   })
+
+  it('should decode characters in decodeCharMap that appear in the param value', () => {
+    const result = interpolatePath({
+      path: '/users/$id',
+      params: { id: 'john@smith+co' },
+      decodeCharMap: new Map([
+        [encodeURIComponent('@'), '@'],
+        [encodeURIComponent('+'), '+'],
+      ]),
+    })
+    expect(result).toBe('/users/john@smith+co')
+  })
 })
 
 describe('matchPathname', () => {
