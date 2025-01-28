@@ -388,4 +388,8 @@ describe('matchPathname', () => {
       expected,
     )
   })
+
+  it('should match the path when the route has a trailing slash', () => {
+    expect(matchPathname('/', '/a/b', { to: '/a/b/' })).toStrictEqual({})
+  })
 })

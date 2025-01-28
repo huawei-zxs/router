@@ -380,7 +380,7 @@ export function matchByPath(
         }
 
         if (routeSegment.type === 'pathname') {
-          if (routeSegment.value === '/' && !baseSegment?.value) {
+          if (routeSegment.value === '/' && !baseSegment.value) {
             return true
           }
 
