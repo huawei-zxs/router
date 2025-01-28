@@ -385,11 +385,7 @@ export function matchByPath(
           }
 
           if (baseSegment) {
-            if (matchLocation.caseSensitive) {
-              if (routeSegment.value !== baseSegment.value) {
-                return false
-              }
-            } else if (
+            if (
               routeSegment.value.toLowerCase() !==
               baseSegment.value.toLowerCase()
             ) {
