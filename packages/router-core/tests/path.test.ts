@@ -389,3 +389,24 @@ describe('matchPathname', () => {
     )
   })
 })
+
+describe('matchPathname with basepath /', () => {
+  it('should extract path params when serving from the root', () => {
+    expect(
+      matchPathname('/', '/users/123', { to: '/users/$userId' }),
+    ).toStrictEqual({ userId: '123' })
+  })
+
+  it('should extract decoded path params when serving from the root', () => {
+    expect(
+      matchPathname('/', '/users/a%2Fb', { to: '/users/$userId' }),
+    ).toStrictEqual({ userId: 'a/b' })
+  })
+
+  it('should extract splat params when serving from the root', () => {
+    expect(matchPathname('/', '/files/a/b/c', { to: '/files/*' })).toStrictEqual(
+      { '*': 'a/b/c', _splat: 'a/b/c' },
+    )
+  })
+})
+

@@ -328,7 +328,7 @@ export function matchByPath(
     return undefined
   }
   // Remove the base path from the pathname
-  from = removeBasepath(basepath, from, matchLocation.caseSensitive)
+  from = removeBasepath(from, basepath, matchLocation.caseSensitive)
   // Default to to $ (wildcard)
   const to = removeBasepath(
     basepath,
