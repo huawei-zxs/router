@@ -388,4 +388,22 @@ describe('matchPathname', () => {
       expected,
     )
   })
+
+  it.each([
+    {
+      name: 'keeps %2F encoded in splat param',
+      pathname: '/files/a%2Fb',
+      expected: 'a%2Fb',
+    },
+    {
+      name: 'keeps %23 encoded in splat param',
+      pathname: '/files/a%23b',
+      expected: 'a%23b',
+    },
+  ])('$name', ({ pathname, expected }) => {
+    expect(matchPathname('/', pathname, { to: '/files/*' })).toStrictEqual({
+      '*': expected,
+      _splat: expected,
+    })
+  })
 })

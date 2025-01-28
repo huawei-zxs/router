@@ -370,7 +370,7 @@ export function matchByPath(
 
       if (routeSegment) {
         if (routeSegment.type === 'wildcard') {
-          const _splat = decodeURI(
+          const _splat = decodeURIComponent(
             joinPaths(baseSegments.slice(i).map((d) => d.value)),
           )
           // TODO: Deprecate *
