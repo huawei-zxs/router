@@ -389,3 +389,26 @@ describe('matchPathname', () => {
     )
   })
 })
+
+describe('matchPathname with encoded path params', () => {
+  it('should fully decode reserved characters in matched path params', () => {
+    expect(
+      matchPathname('/', '/users/john%2Bsmith', { to: '/users/$id' }),
+    ).toStrictEqual({ id: 'john+smith' })
+  })
+
+  it('should decode @ and ? in matched path params', () => {
+    expect(
+      matchPathname('/', '/users/%40john%3F', { to: '/users/$id' }),
+    ).toStrictEqual({ id: '@john?' })
+  })
+
+  it('should keep matched params round-trip stable through interpolatePath', () => {
+    const params = matchPathname('/', '/users/john%2Bsmith', {
+      to: '/users/$id',
+    })
+    expect(
+      interpolatePath({ path: '/users/$id', params: params! }),
+    ).toBe('/users/john%2Bsmith')
+  })
+})
