@@ -50,10 +50,7 @@ export function exactPathTest(
   pathName2: string,
   basepath: string,
 ): boolean {
-  return (
-    removeTrailingSlash(pathName1, basepath) ===
-    removeTrailingSlash(pathName2, basepath)
-  )
+  return pathName1 === removeTrailingSlash(pathName2, basepath)
 }
 
 // When resolving relative paths, we treat all paths as if they are trailing slash

@@ -389,3 +389,17 @@ describe('matchPathname', () => {
     )
   })
 })
+
+describe('exactPathTest with asymmetric trailing slashes', () => {
+  it('should match when only the first path has a trailing slash', () => {
+    expect(exactPathTest('/posts/', '/posts', '/')).toBe(true)
+  })
+
+  it('should match when only the second path has a trailing slash', () => {
+    expect(exactPathTest('/posts', '/posts/', '/')).toBe(true)
+  })
+
+  it('should match paths with trailing slashes on both sides', () => {
+    expect(exactPathTest('/posts/', '/posts/', '/')).toBe(true)
+  })
+})
