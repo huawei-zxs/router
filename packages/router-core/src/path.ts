@@ -244,7 +244,7 @@ export function interpolatePath({
           const value = encodedParams[segment.value]
           return `${segment.value}${value ?? ''}`
         }
-        return encodedParams![segment.value.substring(1)] ?? 'undefined'
+        return encodedParams![segment.value] ?? 'undefined'
       }
 
       return segment.value
